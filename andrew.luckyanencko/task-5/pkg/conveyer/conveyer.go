@@ -3,6 +3,7 @@ package conveyer
 import (
 	"context"
 	"errors"
+	"fmt"
 	"sync"
 
 	"golang.org/x/sync/errgroup"
@@ -88,6 +89,7 @@ func (c *Conveyer) Run(ctx context.Context) error {
 	}
 
 	err := group.Wait()
+
 	close(c.done)
 
 	// Let blocked senders exit before closing the channels.
@@ -98,7 +100,11 @@ func (c *Conveyer) Run(ctx context.Context) error {
 		close(channel)
 	}
 
-	return err
+	if err != nil {
+		return fmt.Errorf("run conveyer: %w", err)
+	}
+
+	return nil
 }
 
 func (c *Conveyer) Send(name, data string) error {
