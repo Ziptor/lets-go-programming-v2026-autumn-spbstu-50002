@@ -3,7 +3,6 @@ package main
 import (
 	"flag"
 	"fmt"
-	"log"
 
 	"github.com/Ziptor/task-3/internal/config"
 	"github.com/Ziptor/task-3/internal/converter"
@@ -32,6 +31,6 @@ func main() {
 	flag.Parse()
 
 	if err := run(*path); err != nil {
-		log.Fatal(err)
+		panic(err)
 	}
 }
