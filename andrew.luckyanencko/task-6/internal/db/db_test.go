@@ -34,6 +34,7 @@ func TestNames(t *testing.T) {
 
 			service := db.New(conn)
 			rows := sqlmock.NewRows([]string{"name"})
+
 			for _, name := range test.want {
 				rows.AddRow(name)
 			}
